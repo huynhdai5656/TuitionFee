@@ -1,0 +1,93 @@
+/* Receipt Modal Styles */
+.receipt-modal .modal-content {
+    max-width: 500px;
+    background-color: #fff;
+    border-radius: 12px;
+    border: 1px solid #e0e0e0;
+}
+
+.receipt-body {
+    padding: 20px;
+    text-align: center;
+}
+
+.receipt-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.receipt-logo i {
+    margin-right: 10px;
+    color: #2e7d32;
+    font-size: 1.4rem;
+}
+
+.receipt-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #1b5e20;
+    margin-bottom: 5px;
+    border-bottom: 1px dashed #ccc;
+    padding-bottom: 10px;
+}
+
+.receipt-date,
+.receipt-code {
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.receipt-details {
+    margin: 20px 0;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 10px;
+    background-color: #f9f9f9;
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.receipt-row:last-child {
+    border-bottom: none;
+}
+
+.receipt-note {
+    font-style: italic;
+    color: #666;
+    margin-top: 15px;
+}
+
+/* Print styles */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    .receipt-modal,
+    .receipt-modal * {
+        visibility: visible;
+    }
+
+    .receipt-modal {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white;
+    }
+
+    .receipt-modal .modal-close,
+    .receipt-modal .modal-footer {
+        display: none;
+    }
+}

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Hệ thống thanh toán học phí</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-university"></i>
+                <span>TuitionPay</span>
+            </div>
+            <button class="sidebar-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="active">
+                    <a href="#dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>Trang chủ</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#payment">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Thanh toán học phí</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#history">
+                        <i class="fas fa-history"></i>
+                        <span>Lịch sử giao dịch</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#profile">
+                        <i class="fas fa-user"></i>
+                        <span>Hồ sơ cá nhân</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 id="pageTitle">Trang chủ</h1>
+            </div>
+
+            <div class="header-right">
+                <div class="notifications">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                    </button>
+                </div>
+
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name" id="userName">Người dùng</span>
+                        <span class="user-role">Người thanh toán</span>
+                    </div>
+                    <div class="dropdown">
+                        <button class="dropdown-btn" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <main class="content">
+            <!-- Dashboard Section -->
+            <div id="dashboard-section" class="section active">
+                <div class="stats-grid">
+                    <div class="stat-card balance">
+                        <div class="stat-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Số dư tài khoản</h3>
+                            <p class="stat-value" id="accountBalance">0₫</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card transactions">
+                        <div class="stat-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Tổng giao dịch</h3>
+                            <p class="stat-value" id="totalTransactions">0</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card amount">
+                        <div class="stat-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Tổng đã thanh toán</h3>
+                            <p class="stat-value" id="totalPaid">0₫</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="recent-transactions">
+                    <h2>Giao dịch gần đây</h2>
+                    <div id="recentTransactionsList" class="transaction-list">
+                        <!-- Recent transactions will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h2>Thao tác nhanh</h2>
+                    <div class="actions-grid">
+                        <button class="action-btn" onclick="showSection('payment')">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Thanh toán học phí</span>
+                        </button>
+                        <button class="action-btn" onclick="topUpBalance()">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Nạp tiền</span>
+                        </button>
+                        <button class="action-btn" onclick="showSection('history')">
+                            <i class="fas fa-history"></i>
+                            <span>Lịch sử giao dịch</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Section -->
+            <div id="payment-section" class="section">
+                <div class="section-header">
+                    <h2>Thanh toán học phí</h2>
+                    <p>Nhập mã số sinh viên để thanh toán học phí</p>
+                </div>
+
+                <div class="payment-form-container">
+                    <form id="paymentForm" class="payment-form">
+                        <div class="form-section">
+                            <h3>Người nộp tiền</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="payerName">Họ và tên</label>
+                                    <input type="text" id="payerName" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label for="payerPhone">Số điện thoại</label>
+                                    <input type="text" id="payerPhone" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label for="payerEmail">Email</label>
+                                    <input type="email" id="payerEmail" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label for="payerBalance">Số dư khả dụng</label>
+                                    <input type="text" id="payerBalance" readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Thông tin học phí</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="studentId">Mã số sinh viên</label>
+                                    <div class="input-with-button">
+                                        <input type="text" id="studentId" placeholder="Nhập MSSV" required>
+                                        <button type="button" id="findStudentBtn">
+                                            <i class="fas fa-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="studentName">Họ tên sinh viên</label>
+                                    <input type="text" id="studentName" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label for="studentClass">Lớp</label>
+                                    <input type="text" id="studentClass" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tuitionAmount">Số tiền học phí</label>
+                                    <input type="text" id="tuitionAmount" readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Xác nhận thanh toán</h3>
+                            <div class="form-group terms">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="agreeTerms" required>
+                                    <span>Tôi đồng ý với các điều khoản và điều kiện thanh toán</span>
+                                </label>
+                            </div>
+
+                            <div class="payment-summary">
+                                <div class="summary-row">
+                                    <span>Số dư khả dụng:</span>
+                                    <strong id="summaryBalance">0₫</strong>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Số tiền thanh toán:</span>
+                                    <strong id="summaryAmount" class="amount">0₫</strong>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Số dư sau thanh toán:</span>
+                                    <strong id="remainingBalance">0₫</strong>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary" id="paymentSubmitBtn" disabled>
+                                    <i class="fas fa-credit-card"></i> Xác nhận thanh toán
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Transaction History Section -->
+            <div id="history-section" class="section">
+                <div class="section-header">
+                    <div>
+                        <h2>Lịch sử giao dịch</h2>
+                        <p>Tất cả giao dịch thanh toán học phí của bạn</p>
+                    </div>
+                    <button class="btn btn-outline" onclick="loadTransactionHistory()">
+                        <i class="fas fa-sync-alt"></i> Làm mới
+                    </button>
+                </div>
+
+                <div class="transactions-table-container">
+                    <table class="transactions-table">
+                        <thead>
+                            <tr>
+                                <th>Mã giao dịch</th>
+                                <th>Ngày giao dịch</th>
+                                <th>Nội dung</th>
+                                <th>Số tiền</th>
+                                <th>Trạng thái</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsTableBody">
+                            <!-- Transactions will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div id="profile-section" class="section">
+                <div class="section-header">
+                    <h2>Hồ sơ cá nhân</h2>
+                    <p>Thông tin tài khoản của bạn</p>
+                </div>
+
+                <div class="profile-container">
+                    <div class="profile-card">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="profile-info">
+                            <h3 id="profileName">Tên người dùng</h3>
+                            <p id="profileEmail">email@example.com</p>
+                            <p id="profilePhone">0123456789</p>
+                        </div>
+                        <div class="profile-balance">
+                            <span>Số dư tài khoản</span>
+                            <h2 id="profileBalance">0₫</h2>
+                            <button class="btn btn-outline" onclick="topUpBalance()">
+                                <i class="fas fa-plus-circle"></i> Nạp tiền
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- OTP Verification Modal -->
+    <div id="otpModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-key"></i> Xác thực OTP</h2>
+                <button class="modal-close" onclick="closeOtpModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="otp-message">
+                    Mã OTP đã được gửi đến email <span id="otpEmail">em***@example.com</span>
+                </p>
+                <div class="otp-container">
+                    <input type="text" maxlength="1" class="otp-input" data-index="1">
+                    <input type="text" maxlength="1" class="otp-input" data-index="2">
+                    <input type="text" maxlength="1" class="otp-input" data-index="3">
+                    <input type="text" maxlength="1" class="otp-input" data-index="4">
+                    <input type="text" maxlength="1" class="otp-input" data-index="5">
+                    <input type="text" maxlength="1" class="otp-input" data-index="6">
+                </div>
+                <p class="otp-timer">Mã OTP hết hạn sau: <span id="otpTimer">05:00</span></p>
+                <div class="otp-resend">
+                    <span>Không nhận được mã?</span>
+                    <button id="resendOtp" disabled>Gửi lại (<span id="resendTimer">60</span>s)</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeOtpModal()">
+                    <i class="fas fa-times"></i> Hủy
+                </button>
+                <button class="btn btn-primary" id="verifyOtpBtn">
+                    <i class="fas fa-check"></i> Xác nhận
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
